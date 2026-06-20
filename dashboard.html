@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium System | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { display: flex; min-height: 100vh; }
+        
+        .sidebar {
+            width: 260px;
+            background-color: var(--roxo-profundo);
+            border-right: 2px solid var(--roxo-neon);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--preto-premium);
+        }
+
+        .nav-link {
+            color: var(--branco-gelo);
+            text-decoration: none;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: var(--transicao);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--roxo-neon);
+            color: white;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <div class="logo" style="margin-bottom: 30px; font-size: 1.8rem;">PREMIUM<span class="text-neon">SYS</span></div>
+        
+        <a href="#" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="clientes.html" class="nav-link"><i class="fas fa-users"></i> Clientes</a>
+        <a href="#" class="nav-link" id="btn-nota-fiscal"><i class="fas fa-file-invoice"></i> Emitir Nota</a>
+        
+        <div style="margin-top: auto;">
+            <button class="btn-highlight" style="width: 100%;" id="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Sair do Sistema
+            </button>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h1>Bem-vindo ao <span class="text-neon">Painel de Controle</span></h1>
+            <div id="user-info" class="text-gold">Carregando usuário...</div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="card-premium">
+                <h3>Vendas Hoje</h3>
+                <p style="font-size: 2rem; font-weight: bold;" class="text-gold">R$ 1.250,00</p>
+            </div>
+            <div class="card-premium">
+                <h3>Novos Clientes</h3>
+                <p style="font-size: 2rem; font-weight: bold;" class="text-neon">12</p>
+            </div>
+            <div class="card-premium">
+                <h3>Notas Pendentes</h3>
+                <p style="font-size: 2rem; font-weight: bold;" class="text-vibrant">5</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- IMPORTANTE: type="module" para funcionar com o auth.js -->
+    <script type="module">
+    import { checkAuth, logoutUser } from './js/auth.js';
+    import { API } from './js/api.js'; // Importando a ponte de conexão com o GAS
+
+    // 1. Protege a página e carrega dados do usuário
+    checkAuth(async (user) => {
+        document.getElementById('user-info').innerText = `Olá, ${user.email}`;
+        
+        // 2. Chamar os dados reais do Google Sheets assim que logar
+        await carregarEstatisticas();
+    });
+
+    // Função para buscar e exibir dados reais da planilha
+    async function carregarEstatisticas() {
+        const stats = await API.getStats();
+        
+        if (stats && stats.status === "Sucesso") {
+            // Atualiza os campos na tela com os dados da Planilha
+            // Procure os IDs ou use classes para atualizar
+            document.querySelectorAll('.stats-grid .card-premium p')[0].innerText = `R$ ${stats.valorTotal}`;
+            document.querySelectorAll('.stats-grid .card-premium p')[1].innerText = stats.totalVendas;
+            console.log("Dados sincronizados com Google Sheets! ✅");
+        } else {
+            console.error("Erro ao carregar estatísticas do GAS");
+        }
+    }
+
+    // 3. Lógica de Logout
+    document.getElementById('btn-logout').addEventListener('click', logoutUser);
+
+    // 4. Gatilho para Nota Fiscal (Envia dados reais para a página de invoice)
+    document.getElementById('btn-nota-fiscal').addEventListener('click', () => {
+    // AGORA: Pedimos apenas o ID do pedido que está na planilha
+    const idPedido = prompt("Digite o ID do Pedido (ex: 1, 2, 3):");
+
+    if (idPedido) {
+        // Enviamos APENAS o ID. O nome e o valor a Invoice buscará sozinha no GAS.
+        window.location.href = `invoice.html?id=${idPedido}`;
+    } else {
+        alert("O ID do pedido é obrigatório!");
+    }
+});
+
+</script>
+
+</body>
+</html>

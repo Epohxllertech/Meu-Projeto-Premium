@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium System | Inovação e Performance</title>
+    
+    <!-- Importando a fonte Poppins para um ar moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Importando Ícones do FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Nosso CSS Premium -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        /* Estilos específicos para a Landing Page para não poluir o styles.css */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1A1A2E 0%, #0A0A0A 100%);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--roxo-neon), var(--vermelho-vibrante));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--branco-gelo);
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 80px 10%;
+            background-color: var(--preto-premium);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--branco-gelo);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--roxo-neon);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav>
+        <a href="#" class="logo">PREMIUM<span>SYS</span></a>
+        <button class="btn-primary" onclick="irParaLogin()">Entrar no Sistema</button>
+    </nav>
+
+    <!-- Seção Hero (Apresentação) -->
+    <section class="hero">
+        <h1>A nova era da <br><span class="gradient-text">Gestão Inteligente</span></h1>
+        <p>Experiência premium, segurança com Firebase e a potência do Google Apps Script em um só lugar. Rapidez, precisão e elegância.</p>
+        <div class="cta-group">
+            <button class="btn-primary" onclick="irParaLogin()">Começar Agora <i class="fas fa-arrow-right"></i></button>
+            <button class="btn-highlight" style="margin-left: 15px;">Saiba Mais</button>
+        </div>
+    </section>
+
+    <!-- Seções de Destaques -->
+    <section class="features-grid">
+        <div class="card-premium feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Segurança Total</h3>
+            <p>Autenticação via Firebase garantindo que seus dados estejam protegidos por criptografia de nível bancário.</p>
+        </div>
+
+        <div class="card-premium feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Alta Performance</h3>
+            <p>Backend processado no Google Apps Script, eliminando a necessidade de servidores complexos e caros.</p>
+        </div>
+
+        <div class="card-premium feature-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h3>Faturamento Ágil</h3>
+            <p>Geração de Notas Fiscais com layout profissional e impressão otimizada em um clique.</p>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

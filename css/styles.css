@@ -1,0 +1,81 @@
+/* 
+   DESIGN SYSTEM - CORES PREMIUM
+   Definições de cores conforme especificação do stakeholder
+*/
+:root {
+    --roxo-neon: #6C63FF;      /* Primário */
+    --vermelho-vibrante: #FF3D7F; /* Secundário */
+    --dourado: #FFD700;        /* Destaques */
+    --preto-premium: #0A0A0A;  /* Fundo Dark */
+    --roxo-profundo: #1A1A2E;  /* Cards/Seções */
+    --branco-gelo: #F0F0FF;    /* Texto */
+    --transicao: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Importaremos no HTML */
+}
+
+body {
+    background-color: var(--preto-premium);
+    color: var(--branco-gelo);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Estilização de Containers e Cards */
+.card-premium {
+    background-color: var(--roxo-profundo);
+    border: 1px solid var(--roxo-neon);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.2);
+    transition: var(--transicao);
+}
+
+.card-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(108, 99, 255, 0.4);
+    border-color: var(--dourado);
+}
+
+/* Botões com Impacto Visual */
+.btn-primary {
+    background-color: var(--roxo-neon);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transicao);
+    text-transform: uppercase;
+}
+
+.btn-primary:hover {
+    background-color: var(--vermelho-vibrante);
+    box-shadow: 0 0 20px var(--vermelho-vibrante);
+}
+
+.btn-highlight {
+    color: var(--dourado);
+    border: 2px solid var(--dourado);
+    background: transparent;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.btn-highlight:hover {
+    background: var(--dourado);
+    color: var(--preto-premium);
+}
+
+/* Utilitários de Texto */
+.text-neon { color: var(--roxo-neon); }
+.text-gold { color: var(--dourado); }
+.text-vibrant { color: var(--vermelho-vibrante); }

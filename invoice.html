@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Fiscal | Premium System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { background-color: #0A0A0A; display: flex; justify-content: center; padding: 40px 20px; color: white; font-family: 'Poppins', sans-serif; }
+        .invoice-box { background-color: #1A1A2E; width: 800px; padding: 40px; border-radius: 15px; border: 1px solid #6C63FF; color: white; }
+        .invoice-header { display: flex; justify-content: space-between; border-bottom: 2px solid #6C63FF; padding-bottom: 20px; margin-bottom: 30px; }
+        .company-info h2 { color: #FFD700; margin: 0; }
+        .client-section { margin-bottom: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .client-card { background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; border-left: 4px solid #FF3D7F; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th { background-color: #6C63FF; color: white; text-align: left; padding: 12px; }
+        td { padding: 12px; border-bottom: 1px solid rgba(108, 99, 255, 0.3); }
+        .total-section { text-align: right; font-size: 1.5rem; }
+        .total-amount { color: #FFD700; font-weight: bold; }
+        .actions { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; }
+        @media print {
+            body { background-color: white !important; color: black !important; }
+            .invoice-box { background-color: white !important; border: none !important; color: black !important; width: 100% !important; }
+            .invoice-header { border-bottom: 2px solid black !important; }
+            .company-info h2, .total-amount { color: black !important; }
+            th { background-color: #eee !important; color: black !important; }
+            td, .client-card { color: black !important; border-bottom: 1px solid #ccc !important; }
+            .actions { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="actions">
+        <button class="btn-highlight" onclick="window.location.href='dashboard.html'">Voltar</button>
+        <button class="btn-primary" onclick="window.print()">Imprimir Nota</button>
+    </div>
+
+    <div class="invoice-box">
+        <header class="invoice-header">
+            <div class="company-info">
+                <h2>PREMIUM<span style="color:#6C63FF">SYS</span></h2>
+                <p>CNPJ: 00.000.000/0001-00</p>
+            </div>
+            <div class="invoice-details">
+                <h3>NOTA FISCAL</h3>
+                <p>Número: <span id="inv-number">Carregando...</span></p>
+                <p>Data: <span id="inv-date">Carregando...</span></p>
+            </div>
+        </header>
+
+        <section class="client-section">
+            <div class="client-card"><strong>Emitente:</strong><br>Premium System Software Ltda.</div>
+            <div class="client-card"><strong>Cliente:</strong><br><span id="client-name">Carregando...</span></div>
+        </section>
+
+        <table>
+            <thead><tr><th>Descrição</th><th>Qtd</th><th>Valor Unit.</th><th>Total</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>Serviços de Gestão Inteligente</td>
+                    <td>1</td>
+                    <td id="unit-price">R$ 0,00</td>
+                    <td id="total-price">R$ 0,00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total-section">Total: <span class="total-amount" id="inv-total">R$ 0,00</span></div>
+    </div>
+
+    <script type="module">
+        import { checkAuth } from './js/auth.js';
+        import { API } from './js/api.js';
+
+        // Execução direta para evitar travamentos
+        checkAuth(async (user) => {
+            console.log("Usuário autenticado, buscando nota...");
+            const params = new URLSearchParams(window.location.search);
+            const pedidoId = params.get('id');
+
+            if (!pedidoId) {
+                alert("ID do pedido não encontrado na URL!");
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            try {
+                const data = await API.getInvoice(pedidoId);
+                if (data && data.status === "Sucesso") {
+                    document.getElementById('client-name').innerText = data.cliente;
+                    document.getElementById('inv-number').innerText = "#" + data.id;
+                    document.getElementById('inv-date').innerText = data.data;
+                    document.getElementById('inv-total').innerText = "R$ " + data.valor;
+                    document.getElementById('unit-price').innerText = "R$ " + data.valor;
+                    document.getElementById('total-price').innerText = "R$ " + data.valor;
+                } else {
+                    alert("Pedido não encontrado na planilha!");
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (err) {
+                console.error("Erro na requisição:", err);
+                alert("Erro ao conectar com o servidor GAS.");
+            }
+        });
+    </script>
+</body>
+</html>

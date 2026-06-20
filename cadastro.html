@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Premium System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1A1A2E 0%, #0A0A0A 100%);
+        }
+        .reg-card {
+            width: 450px;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--branco-gelo);
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--roxo-neon);
+            background: var(--preto-premium);
+            color: white;
+            outline: none;
+            transition: var(--transicao);
+        }
+        .input-group input:focus {
+            border-color: var(--dourado);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+        .footer-links {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--branco-gelo);
+        }
+        .footer-links a {
+            color: var(--roxo-neon);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-premium reg-card">
+        <h2 class="text-neon" style="margin-bottom: 10px;">Crie sua Conta</h2>
+        <p style="margin-bottom: 30px; opacity: 0.7;">Junte-se à elite da gestão inteligente.</p>
+        
+        <div class="input-group">
+            <label>Nome Completo</label>
+            <input type="text" id="userName" placeholder="Ex: João Silva">
+        </div>
+
+        <div class="input-group">
+            <label>E-mail Profissional</label>
+            <input type="email" id="email" placeholder="seu@email.com">
+        </div>
+        
+        <div class="input-group">
+            <label>Senha</label>
+            <input type="password" id="password" placeholder="Mínimo 6 caracteres">
+        </div>
+
+        <div class="input-group">
+            <label>Confirmar Senha</label>
+            <input type="password" id="confirmPassword" placeholder="Repita a senha">
+        </div>
+        
+        <button class="btn-primary" style="width: 100%;" id="btnRegister">Finalizar Cadastro</button>
+        
+        <div class="footer-links">
+            Já possui uma conta? <a href="login.html">Faça Login</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { registerUser } from './js/auth.js';
+
+        document.getElementById('btnRegister').addEventListener('click', async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validação básica de senha
+            if (password !== confirmPassword) {
+                alert("As senhas não coincidem!");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("A senha deve ter no mínimo 6 caracteres!");
+                return;
+            }
+
+            try {
+                await registerUser(email, password);
+                alert("Conta criada com sucesso! Agora faça seu login.");
+                window.location.href = 'login.html'; 
+            } catch (e) {
+                // Erro já tratado no auth.js
+            }
+        });
+    </script>
+</body>
+</html>
